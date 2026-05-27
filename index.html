@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Library Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-page">
+
+  <div class="login-left">
+    <h1>📚 library way to learn and grow</h1>
+    <p>Smart way to manage books, students & transactions.</p>
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+      <h2>Welcome Back 👋</h2>
+
+      <div class="input-box">
+        <i class="fa fa-user"></i>
+        <input id="user" placeholder="Username">
+      </div>
+
+      <div class="input-box">
+        <i class="fa fa-lock"></i>
+        <input id="pass" type="password" placeholder="Password">
+      </div>
+
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard">
+
+  <div class="sidebar">
+    <h2>📚 Library</h2>
+    <ul>
+      <li onclick="showDashboard()">Dashboard</li>
+      <li onclick="showBooks()">Books</li>
+      <li onclick="showMembers()">Members</li>
+      <li onclick="showTransactions()">Transactions</li>
+    </ul>
+    <div class="dark-toggle" onclick="toggleDarkMode()">
+      <i id="darkIcon" class="fa fa-moon"></i>
+      <span id="darkLabel">Dark Mode</span>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="top-bar">
+      <button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+      <h1 id="pageTitle">Dashboard</h1>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <h2>Welcome to Library System 📚</h2>
+        <p>Manage everything in one place</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da">
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="cards">
+      <div class="card blue">
+        <i class="fa fa-book"></i>
+        <h2 id="totalBooks">-</h2>
+        <p>Total Books</p>
+      </div>
+      <div class="card green">
+        <i class="fa fa-check"></i>
+        <h2 id="availableBooks">-</h2>
+        <p>Available</p>
+      </div>
+      <div class="card orange">
+        <i class="fa fa-clock"></i>
+        <h2 id="issuedBooks">-</h2>
+        <p>Issued</p>
+      </div>
+      <div class="card red">
+        <i class="fa fa-users"></i>
+        <h2 id="totalMembers">-</h2>
+        <p>Members</p>
+      </div>
+    </div>
+
+    <!-- RECENT TRANSACTIONS (dashboard view) -->
+    <div class="table-box" id="recentTxBox">
+      <h2>Recent Transactions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Book</th>
+            <th>Issue Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableData"></tbody>
+      </table>
+    </div>
+
+    <!-- BOOKS SECTION -->
+    <div id="booksSection" class="section" style="display:none;">
+      <div class="form-card">
+        <h3>Add New Book</h3>
+        <div class="form-row">
+          <input id="bookTitle" placeholder="Enter book title" />
+          <button onclick="addBook()"><i class="fa fa-plus"></i> Add Book</button>
+        </div>
+      </div>
+      <div class="table-box">
+        <h2>All Books</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Title</th></tr></thead>
+          <tbody id="booksTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MEMBERS SECTION -->
+    <div id="membersSection" class="section" style="display:none;">
+      <div class="form-card">
+        <h3>Add New Member</h3>
+        <div class="form-row">
+          <input id="memberName" placeholder="Enter member name" />
+          <button onclick="addMember()"><i class="fa fa-plus"></i> Add Member</button>
+        </div>
+      </div>
+      <div class="table-box">
+        <h2>All Members</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Name</th></tr></thead>
+          <tbody id="membersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS SECTION -->
+    <div id="transactionSection" class="section" style="display:none;">
+      <div class="form-card">
+        <h3>Issue a Book</h3>
+        <div class="form-row">
+          <input id="sid" placeholder="Student ID" />
+          <input id="bid" placeholder="Book ID" />
+          <button onclick="issueBook()"><i class="fa fa-paper-plane"></i> Issue Book</button>
+        </div>
+        <p class="hint">Tip: Go to Members and Books to find IDs.</p>
+      </div>
+      <div class="table-box">
+        <h2>All Issued Books</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Member</th><th>Book</th><th>Issue Date</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="issuesTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
